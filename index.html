@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sri Sathyachandra Enterprises</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4f8, #d8e1e8);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #bfa14a;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #8c6d1f;
+    }
+
+    /* Container for all sections */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Header & Nav */
+    header {
+      background: #fff;
+      padding: 0;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content:space-between ;
+      margin-left: auto;
+      padding:10px;
+      height: 10px;
+      
+    }
+    .head {
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-wrapper img {
+    
+      position: relative;
+      height: 80px;
+      width: 150;
+      
+      
+    }
+
+    .nav-wrapper h1 {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: 700;
+      color: #bfa14a;
+      font-size: 1.8rem;
+      margin: top;
+    }
+
+    nav {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+    }
+
+    nav a.active {
+      color: #bfa14a;
+    }
+
+    /* Hero Section */
+    #home {
+      background: url(./assets/images/back\ ground\ image.jpeg  ) center/cover no-repeat;
+      height: 1000px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color:brown;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    #home p {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn {
+      background-color: #bfa14a;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgb(191 161 74 / 0.4);
+      transition: background-color 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      background-color: #8c6d1f;
+    }
+
+    /* Section Titles */
+    section h2 {
+      color: #333;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      border-bottom: 3px solid #bfa14a;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* About Section */
+    #about p {
+      max-width: 750px;
+      margin: 0 auto 20px auto;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    #about .gst {
+      font-weight: bold;
+      color: #555;
+      text-align: center;
+    }
+
+    /* Products & Rentals Sections */
+    .product-list,
+    .rental-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #bfa14a;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .card .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .card button {
+      background-color: #bfa14a;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #8c6d1f;
+    }
+
+    /* How It Works Section */
+    #howitworks ol {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #444;
+      padding-left: 20px;
+    }
+
+    /* FAQ Section */
+    #faq details {
+      background: white;
+      border-radius: 7px;
+      padding: 15px 20px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+      margin-bottom: 15px;
+    }
+
+    #faq summary {
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #bfa14a;
+    }
+
+    #faq p {
+      margin-top: 10px;
+      color: #555;
+      font-size: 1rem;
+    }
+
+    /* Contact Section */
+    #contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(191, 161, 74, 0.35);
+    }
+
+    #contact label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    #contact input,
+    #contact textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    #contact input:focus,
+    #contact textarea:focus {
+      border-color: #bfa14a;
+      outline: none;
+    }
+
+    #contact textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    #contact button {
+      background-color: #bfa14a;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    #contact button:hover {
+      background-color: #8c6d1f;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      background: #222;
+      color: #bbb;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    /* Responsive Text Scaling */
+    @media only screen and (max-width: 600px) {
+      #home h1 {
+        font-size: 2.2rem;
+      }
+
+      #home p {
+        font-size: 1.1rem;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="container-fluid">
+    <div class="nav-wrapper">
+      <img src="./assets/images/logo.jpg"  width="150px" alt="Oxygen Concentrator Logo"  />
+    </div>
+
+    <div class="head">    
+      <h1>Sri Sathyachandra Enterprises</h1>
+    </div>
+    <nav>
+      <a href="#home" class="active">Home</a> 
+      <a href="#about">About Us</a>
+      <a href="#products">Products</a>
+      <a href="#rentals">Rentals</a>
+      <a href="#howitworks">How It Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Welcome to Sri Sathyachandra Enterprises</h1>
+    <p>Your trusted partner for Oxygen Concentrators — Buy & Rent across India & beyond</p>
+    <div class="btn-group">
+      <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Buy Now</button>
+      <button class="btn" onclick="document.getElementById('rentals').scrollIntoView({behavior:'smooth'})">Rent Now</button>
+    </div>
+  </section>
+
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p>Sri Sathyachandra Enterprises is a reputed supplier and rental provider of high-quality oxygen concentrator
+      machines serving clients throughout India and internationally. We are committed to providing reliable,
+      affordable, and easy-to-access oxygen therapy solutions with excellence and trust.</p>
+    <p class="gst">GST Number: 29ABCDE1234F1Z5</p>
+  </section>
+
+  <section id="products" class="container">
+    <h2>Our Products</h2>
+    <div class="product-list">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596495577886-d920f1cb8b28?auto=format&fit=crop&w=400&q=80"
+          alt="Oxygen Concentrator Model A" />
+        <h3>Oxygen Concentrator Model A</h3>
+        <p>Portable, lightweight, 5L/min output, energy-efficient.</p>
+        <p class="price">₹45,000</p>
+        <button>Buy Now</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1588776814546-1e7e4c0d578f?auto=format&fit=crop&w=400&q=80"
+          alt="Oxygen Concentrator Model B" />
+        <h3>Oxygen Concentrator Model B</h3>
+        <p>Stationary, high flow 10L/min, durable, easy maintenance.</p>
+        <p class="price">₹68,000</p>
+        <button>Buy Now</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1590608897129-ee45c8ef9c6d?auto=format&fit=crop&w=400&q=80"
+          alt="Oxygen Concentrator Model C" />
+        <h3>Oxygen Concentrator Model C</h3>
+        <p>Dual output, advanced filtration, user-friendly display.</p>
+        <p class="price">₹75,000</p>
+        <button>Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="rentals" class="container">
+    <h2>Rent Our Equipment</h2>
+    <div class="rental-list">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596495577886-d920f1cb8b28?auto=format&fit=crop&w=400&q=80"
+          alt="Rent Oxygen Concentrator" />
+        <h3>Oxygen Concentrator Rental</h3>
+        <p>Affordable rental plans starting from 1 week to 12 months.</p>
+        <p class="price">₹2,500/week</p>
+        <button>Rent Now</button>
+      </div>
+    </div>
+    <p style="margin-top: 20px; font-size: 1.1rem; text-align: center;">We provide rental delivery all over India and
+      internationally with 24/7 customer support and maintenance.</p>
+  </section>
+
+  <section id="howitworks" class="container">
+    <h2>How It Works</h2>
+    <ol>
+      <li>Choose the product you want to buy or rent.</li>
+      <li>Place an order or booking online through our website.</li>
+      <li>Our team processes your request and confirms availability.</li>
+      <li>We arrange safe and timely delivery to your doorstep.</li>
+      <li>For rentals, our team will support you during the usage period and arrange pickup after the rental ends.</li>
+      <li>Quality checks and sanitization are ensured for every product.</li>
+    </ol>
+  </section>
+
+  <section id="faq" class="container">
+    <h2>Frequently Asked Questions</h2>
+    <details>
+      <summary>What areas do you cover for delivery?</summary>
+      <p>We deliver oxygen concentrators all over India and internationally, with trusted courier partners and logistics
+        support.</p>
+    </details>
+    <details>
+      <summary>How long can I rent a concentrator?</summary>
+      <p>We offer rental plans from one week up to 12 months, customizable on request.</p>
+    </details>
+    <details>
+      <summary>Is installation or setup required?</summary>
+      <p>Most concentrators are user-friendly plug-and-play devices; our support team can guide you if needed.</p>
+    </details>
+    <details>
+      <summary>Is the product sanitized?</summary>
+      <p>Yes, all units undergo thorough sanitization and maintenance before delivery or rental pickup.</p>
+    </details>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required placeholder="Your Name" />
+
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number" />
+
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required placeholder="example@mail.com" />
+
+      <label for="message">Message / Inquiry</label>
+      <textarea id="message" name="message" placeholder="Write your questions or requests here..."></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <p style="text-align:center; margin-top: 20px; font-size: 0.9rem; color: #666;">
+      Sri Sathyachandra Enterprises &copy; 2025 | GST: 29ABCDE1234F1Z5
+    </p>
+  </section>
+
+  <footer>
+    Designed and powered by Sri Sathyachandra Enterprises
+  </footer>
+
+  <script>
+    // Contact form submission - simple frontend validation + alert.
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // Gather form data
+      const name = this.name.value.trim();
+      const phone = this.phone.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+
+      // Basic validation check (additional can be added)
+      if (name.length < 3) {
+        alert('Please enter a valid name (at least 3 characters).');
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      // Normally here you'd submit data to backend, but for now just show confirmation
+      alert('Thank you for contacting Sri Sathyachandra Enterprises. We will get back to you shortly.');
+
+      // Reset form
+      this.reset();
+    });
+  </script>
+
+</body>
+
+</html>
